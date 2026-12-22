@@ -20,6 +20,41 @@
     <title>Women of SMTX | Ten Years Strong</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070707'/%3E%3Cpath d='M32 7C21 20 17 29 18 39c1 9 7 15 14 19 7-4 13-10 14-19 1-10-3-19-14-32Z' fill='none' stroke='%23f0eee7' stroke-width='4'/%3E%3Cpath d='M32 18c-5 9-7 15-6 22 1 5 3 9 6 12 3-3 5-7 6-12 1-7-1-13-6-22Z' fill='%23cf4438'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="assets/site.css?v=mobile-font-1" />
+    <style>
+      .site-nav { gap: clamp(1rem, 2.5vw, 2.6rem); }
+      .site-nav .nav-tickets { color: var(--red); }
+      .tickets-section { width: min(1400px, calc(100% - 4rem)); margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+      .tickets-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
+      .tickets-heading h2 { margin: 0; font: 900 clamp(3rem, 7vw, 6rem)/.85 var(--display); letter-spacing: -.025em; text-transform: uppercase; }
+      .tickets-heading h2 em { display: block; color: var(--red); font: italic 400 .6em/1 var(--serif); text-transform: none; }
+      .tickets-heading p { margin: 0; color: var(--silver); font-size: 1rem; line-height: 1.5; }
+      .ticket-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); }
+      .ticket-option { padding: clamp(1.35rem, 3vw, 2.5rem); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: .8rem; }
+      .ticket-option:last-child { border-right: 0; }
+      .ticket-option h3 { margin: 0; font: 900 clamp(1.6rem, 2.5vw, 2.3rem)/1.05 var(--display); text-transform: uppercase; }
+      .ticket-price { color: var(--paper); font: 900 clamp(2.5rem, 4vw, 3.75rem)/1 var(--display); letter-spacing: -.035em; }
+      .ticket-price small { font: 700 .9rem/1.3 Arial, sans-serif; letter-spacing: 0; color: var(--silver); }
+      .ticket-option p { margin: 0; font-size: 1rem; line-height: 1.55; color: #d2d0ca; }
+      .ticket-handoff { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem; align-items: center; margin-top: 1.25rem; padding: clamp(1.25rem, 3vw, 2.25rem); background: rgba(207,68,56,.13); border: 1px solid var(--red); }
+      .ticket-handoff h3 { margin: 0 0 .7rem; font: 900 1.6rem/1 var(--display); text-transform: uppercase; }
+      .ticket-handoff ol { padding-left: 1.25rem; margin: 0; font-size: 1rem; line-height: 1.65; }
+      .ticket-handoff li + li { margin-top: .25rem; }
+      .ticket-handoff strong { color: var(--paper); }
+      .ticket-handoff .button { width: 100%; text-align: center; min-height: 56px; font-size: .88rem; letter-spacing: .1em; padding: .8rem 1rem; background: var(--paper); color: var(--ink); border-color: var(--paper); }
+      .ticket-note { margin: .85rem 0 0; color: #d2d0ca; font-size: .9rem; line-height: 1.5; }
+      .ticket-callout .button { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .tickets-section a:focus-visible, .ticket-callout a:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
+      @media (max-width: 900px) {
+        .site-nav { gap: 0; }
+        .tickets-section { width: min(calc(100% - 2rem), 700px); }
+        .tickets-heading { display: block; }
+        .tickets-heading p { margin-top: .9rem; }
+        .ticket-options { grid-template-columns: 1fr; }
+        .ticket-option { border-right: 0; border-bottom: 1px solid var(--line); }
+        .ticket-option:last-child { border-bottom: 0; }
+        .ticket-handoff { grid-template-columns: 1fr; gap: 1.25rem; }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -34,6 +69,7 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">MENU</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a class="nav-tickets" href="#tickets">BUY TICKETS</a>
         <a href="#anniversary">10 YEARS</a>
         <a href="#show">THE SHOW</a>
         <a href="#shirt">T-SHIRT</a>
@@ -48,7 +84,7 @@
           <p class="hero-line">STORIES <b>•</b> BODIES <b>•</b> VOICES</p>
           <p class="hero-intro">A tenth-anniversary performance. One stage. The voices that brought us here—and the stories still demanding to be heard.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#details">EVENT DETAILS</a>
+            <a class="button button-primary" href="#tickets">BUY TICKETS</a>
             <button class="button button-ghost" type="button" data-poster-open>VIEW POSTER</button>
           </div>
         </div>
@@ -61,6 +97,45 @@
         </figure>
 
         <div class="hero-mark" aria-hidden="true">X</div>
+      </section>
+
+      <section class="tickets-section" id="tickets" aria-labelledby="tickets-title">
+        <header class="tickets-heading">
+          <h2 id="tickets-title">Reserve <em>your seats.</em></h2>
+          <p>Saturday, February 13, 2027<br />Doors 6 PM · Show 7 PM<br />Wildflower Country Event Center</p>
+        </header>
+        <div class="ticket-options">
+          <article class="ticket-option">
+            <h3>General Admission</h3>
+            <div class="ticket-price">$75 <small>/ person</small></div>
+            <p>One ticket with open seating.</p>
+          </article>
+          <article class="ticket-option">
+            <h3>VIP Half Table</h3>
+            <div class="ticket-price">$500 <small>/ 5 tickets</small></div>
+            <p>A bottle of champagne, a raffle ticket for each guest and personal desserts.</p>
+          </article>
+          <article class="ticket-option">
+            <h3>VIP Full Table</h3>
+            <div class="ticket-price">$1,000 <small>/ 10 tickets</small></div>
+            <p>Two bottles of champagne, a raffle ticket for each guest and personal desserts.</p>
+          </article>
+        </div>
+        <div class="ticket-handoff">
+          <div>
+            <h3>How to purchase</h3>
+            <ol>
+              <li>Continue to HCWC’s official ticketing site below.</li>
+              <li>Choose <strong>Purchase Your Tickets Here</strong> (on a phone, open the menu first).</li>
+              <li>Select your tickets and complete checkout on OneCause.</li>
+            </ol>
+          </div>
+          <div>
+            <a class="button button-primary" href="https://my.onecause.com/event/organizations/sf-0013c00001oo5krAAA/events/vevt:d6c99909-07ea-4e4d-8463-f01a0b0a4588/home/story">CONTINUE TO TICKET SALES</a>
+            <p class="ticket-note">Tickets and payment are managed by the Hays-Caldwell Women’s Center through OneCause. Availability is confirmed at checkout.</p>
+            <p class="ticket-note">If the OneCause header shows February 14, please note the performance is Saturday, February 13.</p>
+          </div>
+        </div>
       </section>
 
       <section class="manifesto" id="anniversary">
@@ -130,8 +205,7 @@
             <div><dt>PRESENTED BY</dt><dd>Women of SMTX</dd></div>
           </dl>
           <div class="ticket-callout">
-            <p>Ticket link coming soon.</p>
-            <span class="ticket-link-placeholder">BUY TICKETS — COMING SOON</span>
+            <a class="button" href="#tickets">VIEW TICKETS &amp; PRICES</a>
           </div>
         </div>
       </section>
